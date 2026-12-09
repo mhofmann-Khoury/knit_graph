@@ -207,3 +207,9 @@ marimo/_lsp/
 __marimo__/
 
 .idea/
+
+# Local Claude Code configuration (machine-specific, not for the public repo)
+.claude/
+.mcp.json
+CLAUDE.md
+CLAUDE.local.md
