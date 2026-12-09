@@ -14,53 +14,48 @@ A graph representation of knitted structures where each loop is a node and edges
 Quick Start
 -----------
 
-Installation
-~~~~~~~~~~~~
-
-Install from PyPI:
+Install from PyPI (requires Python 3.12 or higher, see :doc:`installation`):
 
 .. code-block:: bash
 
    pip install knit-graphs
 
-Or install from source:
+Generate a knit-purl ribbed swatch:
 
-.. code-block:: bash
+.. code-block:: python
 
-   git clone https://github.com/mhofmann-Khoury/knit-graphs.git
-   cd your-repo
-   poetry install
+   from knit_graphs.basic_knit_graph_generators import kp_rib_swatch
 
-Documentation Contents
-----------------------
+   swatch = kp_rib_swatch(10, 10)
+
+Where to Start in the API
+-------------------------
+
+* :mod:`knit_graphs.Knit_Graph`: the main data structure, a graph of loops connected by yarn and stitch edges.
+* :mod:`knit_graphs.Loop` and :mod:`knit_graphs.Yarn`: the nodes of the graph and the yarns that connect them.
+* :mod:`knit_graphs.Course`: rows of loops in the knit graph.
+* :mod:`knit_graphs.artin_wale_braids`: wales and the Artin braid representation of wale crossings.
+* :mod:`knit_graphs.basic_knit_graph_generators`: ready-made swatches and tubes that double as examples for building graphs.
+* :mod:`knit_graphs.Knit_Graph_Visualizer`: simple visualization for debugging knit graphs.
+
+Documentation
+-------------
 
 .. toctree::
    :maxdepth: 2
-   :caption: User Guide
 
    installation
-
-
-.. toctree::
-   :maxdepth: 4
-   :caption: API Reference
-
    api/knit_graphs
 
-Support and Community
----------------------
+Links
+-----
 
-* **GitHub Repository**: https://github.com/mhofmann-Khoury/knit-graphs
-* **Issue Tracker**: https://github.com/mhofmann-Khoury/knit-graphs/issues
-* **PyPI Package**: https://pypi.org/project/knit-graphs/
+* `Source code <https://github.com/mhofmann-Khoury/knit_graph>`_
+* `Issue tracker <https://github.com/mhofmann-Khoury/knit_graph/issues>`_
+* `PyPI package <https://pypi.org/project/knit-graphs/>`_
 
-License
--------
-
+The knit graph design comes from `KnitPicking Texture <https://doi.org/10.1145/3332165.3347886>`_.
 This project is licensed under the MIT License.
-
-Indices and tables
-==================
 
 * :ref:`genindex`
 * :ref:`modindex`
