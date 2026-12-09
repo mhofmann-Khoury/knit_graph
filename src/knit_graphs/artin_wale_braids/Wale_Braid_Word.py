@@ -6,15 +6,12 @@ This module provides the Wale_Braid_Word class which represents a single step in
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import Generic, TypeVar
 
 from knit_graphs.artin_wale_braids.Crossing_Direction import Crossing_Direction
 from knit_graphs.Loop import Loop
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Wale_Braid_Word(Generic[LoopT]):
+class Wale_Braid_Word[LoopT: Loop]:
     """A representation of loop crossings over a set of loops in a common course.
 
     This class represents a single braid word in the mathematical sense, describing how a set of loops cross over or under each other within a horizontal course.

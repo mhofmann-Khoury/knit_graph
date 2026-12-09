@@ -1,7 +1,7 @@
 """Module containing the Knit_Graph_Builder class."""
 
 from collections.abc import Sequence
-from typing import Any, Generic, TypeVar, cast
+from typing import Any, cast
 
 from knit_graphs.artin_wale_braids.Crossing_Direction import Crossing_Direction
 from knit_graphs.Knit_Graph import Knit_Graph
@@ -9,10 +9,8 @@ from knit_graphs.Loop import Loop
 from knit_graphs.Pull_Direction import Pull_Direction
 from knit_graphs.Yarn import Yarn, Yarn_Properties
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Knit_Graph_Builder(Generic[LoopT]):
+class Knit_Graph_Builder[LoopT: Loop]:
     """A general framework for building Knit_Graphs from standard knitting operations."""
 
     def __init__(

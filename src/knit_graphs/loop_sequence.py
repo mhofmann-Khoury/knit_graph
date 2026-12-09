@@ -3,15 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Sequence
-from typing import Generic, TypeVar, overload
+from typing import overload
 
 from knit_graphs.directed_loop_graph import Float_Edge
 from knit_graphs.Loop import Loop
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Loop_Sequence(Sequence[LoopT], Generic[LoopT]):
+class Loop_Sequence[LoopT: Loop](Sequence[LoopT]):
     """Generic class for a series of loops as in a course or a course-face"""
 
     def __init__(self) -> None:

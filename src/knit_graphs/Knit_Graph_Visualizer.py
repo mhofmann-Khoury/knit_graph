@@ -10,7 +10,7 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Generic, TypedDict, TypeVar, cast
+from typing import Any, TypedDict, cast
 
 from networkx import DiGraph
 
@@ -20,10 +20,8 @@ from knit_graphs.Knit_Graph import Knit_Graph
 from knit_graphs.Loop import Loop
 from knit_graphs.Pull_Direction import Pull_Direction
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class TraceData(TypedDict, Generic[LoopT]):
+class TraceData[LoopT: Loop](TypedDict):
     """Typing specification for stitch edge data."""
 
     x: list[float | None]
@@ -32,7 +30,7 @@ class TraceData(TypedDict, Generic[LoopT]):
     is_start: list[bool]
 
 
-class Knit_Graph_Visualizer(Generic[LoopT]):
+class Knit_Graph_Visualizer[LoopT: Loop]:
     """A class used to visualize a knit graph by rendering it as an SVG file.
 
     This class converts knit graph data structures into SVG visualizations by calculating
@@ -85,7 +83,7 @@ class Knit_Graph_Visualizer(Generic[LoopT]):
         self.base_left: float = 0.0
         self.loops_to_course: dict[LoopT, Course] = {}
         for course in self.courses:
-            self.loops_to_course.update({loop: course for loop in course})
+            self.loops_to_course.update(dict.fromkeys(course, course))
         self.data_graph: DiGraph = DiGraph()
         self._loops_need_placement: set[LoopT] = set()
 

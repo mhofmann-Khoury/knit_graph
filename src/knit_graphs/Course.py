@@ -5,7 +5,7 @@ This module contains the Course class which represents a horizontal row of loops
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 from knit_graphs.course_face import Course_Face
 from knit_graphs.Loop import Loop
@@ -14,10 +14,8 @@ from knit_graphs.loop_sequence import Loop_Sequence
 if TYPE_CHECKING:
     from knit_graphs.Knit_Graph import Knit_Graph
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Course(Loop_Sequence[LoopT]):
+class Course[LoopT: Loop](Loop_Sequence[LoopT]):
     """Course object for organizing loops into knitting rows.
 
     A Course represents a horizontal row of loops in a knitting pattern.

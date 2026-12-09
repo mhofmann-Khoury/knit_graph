@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 from knit_graphs.Loop import Loop
 from knit_graphs.loop_sequence import Loop_Sequence
@@ -11,10 +11,8 @@ if TYPE_CHECKING:
     from knit_graphs.Course import Course
     from knit_graphs.Knit_Graph import Knit_Graph
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Course_Face(Loop_Sequence[LoopT]):
+class Course_Face[LoopT: Loop](Loop_Sequence[LoopT]):
     """A series of loops in a common course that are on the same face of a knit structure.
 
     A face is a continuous series of loops where no floats cross other loops already in the face.
@@ -93,7 +91,7 @@ class Course_Face(Loop_Sequence[LoopT]):
         Working from the last loop in the face,
         extend the face until reaching the end of the parent course or reaching a loop that cross the face.
         """
-        next_loop = self.parent_course.next_loop_in_sequence(self.last_index_in_course)
+        next_loop: LoopT | None = self.parent_course.next_loop_in_sequence(self.last_index_in_course)
 
         while next_loop is not None and not self.loop_crosses_floats(next_loop):
             self._add_loop_to_sequence(next_loop)

@@ -8,34 +8,40 @@ build-backend = "poetry.core.masonry.api"
 # =============================================================================
 # PROJECT METADATA AND CONFIGURATION
 # =============================================================================
-[tool.poetry]
+[project]
 name = "knit-graphs"
-version = "0.1.4"
+version = "0.2.0"
 description = "A graph representation of knitted structures where each loop is a node and edges represent yarn and stitch relationships."
-authors = ["Megan Hofmann <m.hofmann@northeastern.edu>"]
-maintainers = ["Megan Hofmann <m.hofmann@northeastern.edu>"]
-license = "MIT"
 readme = "README.md"
-homepage = "https://mhofmann-khoury.github.io/knit_graph/"
-repository = "https://github.com/mhofmann-Khoury/knit_graph/"
-documentation = "https://mhofmann-khoury.github.io/knit_graph/"
+# networkx 3.7 itself excludes Python 3.14.1, so the exclusion is needed for dependency resolution.
+requires-python = ">=3.12,<3.16,!=3.14.1"
+license = "MIT"
+authors = [{name = "Megan Hofmann", email = "m.hofmann@northeastern.edu"}]
+maintainers = [{name = "Megan Hofmann", email = "m.hofmann@northeastern.edu"}]
 keywords = [
     "ACT Lab",
     "Northeastern University",
     "knit",
     "machine knit",
     "fabrication",
-    "textile"]
+    "textile",
+]
+# Classifiers are defined in [tool.poetry] so Poetry still adds the Python-version classifiers automatically.
+dynamic = ["classifiers"]
+dependencies = ["networkx>=3.7"]
+
+[project.urls]
+Homepage = "https://mhofmann-khoury.github.io/knit_graph/"
+Repository = "https://github.com/mhofmann-Khoury/knit_graph/"
+Documentation = "https://mhofmann-khoury.github.io/knit_graph/"
+
+[tool.poetry]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Natural Language :: English",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
 ]
@@ -71,51 +77,45 @@ exclude = [
 ]
 
 # =============================================================================
-# RUNTIME DEPENDENCIES
+# OPTIONAL: JUPYTER (only needed to run the notebooks in examples/)
 # =============================================================================
-[tool.poetry.dependencies]
-python = ">=3.11,<3.14"
-networkx = ">=3.5"
-
-# =============================================================================
-# OPTIONAL: JUPYTER NOTEBOOK SUPPORT
-# =============================================================================
-[tool.poetry.extras]
-notebook = ["jupyter"]
-
 [tool.poetry.group.notebook]
 optional = true
 
 [tool.poetry.group.notebook.dependencies]
 jupyter = "^1.0.0"
-referencing = "<0.36.0"
-jsonschema = "<4.24.0"
 
 # =============================================================================
 # DEVELOPMENT DEPENDENCIES
 # =============================================================================
 [tool.poetry.group.dev.dependencies]
-black = "^26.3.1"
-ruff = "^0.7.4"
-isort = "^5.13.2"
-mypy = "^1.13.0"
-pre-commit = "^3.8.0"
+black = "^26.12.0"
+ruff = "^0.17.6"
+isort = "^9.0.2"
+mypy = "^2.4.1"
+pre-commit = "^4.7.0"
+pytest = "^9.2.0"
 
 # =============================================================================
 # DOCUMENTATION-SPECIFIC DEPENDENCIES
 # =============================================================================
 [tool.poetry.group.docs.dependencies]
-sphinx = "^7.4.0"
-sphinx-rtd-theme = "^3.0.0"
-sphinx-autoapi = "^3.4.0"
-myst-parser = "^4.0.0"
+sphinx = ">=8.2"
+sphinx-rtd-theme = "^3.1.0"
+myst-parser = "^5.2.0"
+
+# =============================================================================
+# PYTEST CONFIGURATION
+# =============================================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 # =============================================================================
 # BLACK CODE FORMATTER CONFIGURATION
 # =============================================================================
 [tool.black]
 line-length = 200
-target-version = ["py311"]
+target-version = ["py312"]
 extend-exclude = "tests"
 
 # =============================================================================
@@ -123,7 +123,7 @@ extend-exclude = "tests"
 # =============================================================================
 [tool.ruff]
 line-length = 200
-target-version = "py311"
+target-version = "py312"
 
 exclude = [
     ".git",
@@ -155,7 +155,6 @@ ignore = [
     "E741",   # Ambiguous variable name (l, O, I)
     "N801",   # CapWords convention ignored
     "N999",   # Module name conventions ignored
-    "UP038",  # Use older isinstance tuple syntax for mypy compatibility
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -185,7 +184,7 @@ skip_glob = ["tests/*"]
 # MYPY STATIC TYPE CHECKER CONFIGURATION
 # =============================================================================
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true

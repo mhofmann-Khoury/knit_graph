@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Self, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Self, overload
 
 from knit_graphs.directed_loop_graph import Directed_Loop_Graph, Float_Edge
 from knit_graphs.knit_graph_errors.knit_graph_error import Use_Cut_Yarn_ValueError
@@ -17,8 +17,6 @@ from knit_graphs.Loop import Loop
 #
 if TYPE_CHECKING:
     from knit_graphs.Knit_Graph import Knit_Graph
-
-LoopT = TypeVar("LoopT", bound=Loop)
 
 
 @dataclass(frozen=True)
@@ -67,7 +65,7 @@ class Yarn_Properties:
         return hash((self.name, self.color))
 
 
-class Yarn(Directed_Loop_Graph[LoopT, Float_Edge[LoopT]]):
+class Yarn[LoopT: Loop](Directed_Loop_Graph[LoopT, Float_Edge[LoopT]]):
     """A class to represent a yarn structure as a sequence of connected loops.
 
     The Yarn class manages a directed graph of loops representing the physical yarn path through a knitted structure.

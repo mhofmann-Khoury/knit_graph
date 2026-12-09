@@ -5,16 +5,12 @@ This module provides the Loop_Braid_Graph class which tracks crossing relationsh
 
 from __future__ import annotations
 
-from typing import TypeVar
-
 from knit_graphs.artin_wale_braids.Crossing_Direction import Crossing_Direction
 from knit_graphs.directed_loop_graph import Directed_Loop_Graph
 from knit_graphs.Loop import Loop
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Loop_Braid_Graph(Directed_Loop_Graph[LoopT, Crossing_Direction]):
+class Loop_Braid_Graph[LoopT: Loop](Directed_Loop_Graph[LoopT, Crossing_Direction]):
     """A graph structure that tracks crossing braid edges between loops in cable patterns.
 
     This class maintains a directed graph where nodes are loops and edges represent cable crossings between those loops.

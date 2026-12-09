@@ -5,7 +5,7 @@ This module provides the Wale_Group class which represents a collection of inter
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING
 
 from networkx import DiGraph, dfs_preorder_nodes
 
@@ -17,10 +17,8 @@ from knit_graphs.Pull_Direction import Pull_Direction
 if TYPE_CHECKING:
     from knit_graphs.Knit_Graph import Knit_Graph
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Wale_Group(Directed_Loop_Graph[LoopT, Pull_Direction]):
+class Wale_Group[LoopT: Loop](Directed_Loop_Graph[LoopT, Pull_Direction]):
     """A graph structure maintaining relationships between connected wales through decrease operations.
 
     This class represents a collection of wales that are connected through decrease stitches, where multiple wales merge into fewer wales as the knitting progresses upward.

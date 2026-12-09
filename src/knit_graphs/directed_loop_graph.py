@@ -4,19 +4,15 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-from typing import Generic, TypeVar, cast, overload
+from typing import cast, overload
 
 from networkx import DiGraph, ancestors, dfs_edges, dfs_preorder_nodes, has_path
 
 from knit_graphs.Loop import Loop
 from knit_graphs.Pull_Direction import Pull_Direction
 
-EdgeT = TypeVar("EdgeT")
 
-LoopT = TypeVar("LoopT", bound=Loop)
-
-
-class Directed_Loop_Graph(Generic[LoopT, EdgeT]):
+class Directed_Loop_Graph[LoopT: Loop, EdgeT]:
     """
     Wrapper for networkx.DiGraphs with directed edges between loops (i.e., floats in yarns, stitches in knitgraph).
     """
@@ -380,7 +376,7 @@ class Stitch_Edge:
 
 
 @dataclass
-class Float_Edge(Generic[LoopT]):
+class Float_Edge[LoopT: Loop]:
     """The edge data for float edges between loops on a yarn."""
 
     front_loops: set[LoopT] = field(default_factory=set)  # The set of loops that sit in front of this float. Defaults to empty set.

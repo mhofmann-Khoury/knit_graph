@@ -7,7 +7,6 @@ It manages the relationships between loops, yarns, and structural elements like 
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import TypeVar
 
 from knit_graphs.artin_wale_braids.Crossing_Direction import Crossing_Direction
 from knit_graphs.artin_wale_braids.Loop_Braid_Graph import Loop_Braid_Graph
@@ -19,10 +18,8 @@ from knit_graphs.Loop import Loop
 from knit_graphs.Pull_Direction import Pull_Direction
 from knit_graphs.Yarn import Yarn
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Knit_Graph(Directed_Loop_Graph[LoopT, Pull_Direction]):
+class Knit_Graph[LoopT: Loop](Directed_Loop_Graph[LoopT, Pull_Direction]):
     """A representation of knitted structures as connections between loops on yarns.
 
     The Knit_Graph class is the main data structure for representing knitted fabrics.
@@ -124,7 +121,7 @@ class Knit_Graph(Directed_Loop_Graph[LoopT, Pull_Direction]):
             if len(self.yarns) == 0:  # No loops left
                 self._last_loop = None
             else:  # Set to the newest loop formed at the end of any yarns.
-                self._last_loop = max(y.last_loop for y in self.yarns if y.last_loop is not None)
+                self._last_loop = max(last for y in self.yarns if (last := y.last_loop) is not None)
 
     def add_yarn(self, yarn: Yarn[LoopT]) -> None:
         """Add a yarn to the graph without adding its loops.

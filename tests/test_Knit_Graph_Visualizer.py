@@ -19,7 +19,7 @@ class Test_Knit_Graph_Visualizer(TestCase):
     Set KEEP_SVG=1 to write SVG files to a persistent ``test_svg_output/``
     directory for visual inspection instead of a temporary directory::
 
-        KEEP_SVG=1 python -m pytest tests/test_knit_graph_svg_visualizer.py
+        KEEP_SVG=1 python -m pytest tests/test_Knit_Graph_Visualizer.py
     """
 
     # Toggle: when True, SVGs are written to a persistent directory.

@@ -5,7 +5,7 @@ This module defines the Wale class which represents a vertical column of stitche
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar, overload
+from typing import TYPE_CHECKING, overload
 
 from knit_graphs.directed_loop_graph import Directed_Loop_Graph
 from knit_graphs.Loop import Loop
@@ -14,10 +14,8 @@ from knit_graphs.Pull_Direction import Pull_Direction
 if TYPE_CHECKING:
     from knit_graphs.Knit_Graph import Knit_Graph
 
-LoopT = TypeVar("LoopT", bound=Loop)
 
-
-class Wale(Directed_Loop_Graph[LoopT, Pull_Direction]):
+class Wale[LoopT: Loop](Directed_Loop_Graph[LoopT, Pull_Direction]):
     """A data structure representing stitch relationships between loops in a vertical column of a knitted structure.
 
     A wale represents a vertical sequence of loops connected by stitch edges, forming a column in the knitted fabric.
