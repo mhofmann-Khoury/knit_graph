@@ -7,6 +7,7 @@ Loops are the fundamental building blocks of knitted structures and maintain rel
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Self, cast
 
 from knit_graphs.Pull_Direction import Pull_Direction
@@ -15,6 +16,51 @@ if TYPE_CHECKING:
     from knit_graphs.directed_loop_graph import Float_Edge
     from knit_graphs.Knit_Graph import Knit_Graph
     from knit_graphs.Yarn import Yarn
+
+
+@dataclass(frozen=True)
+class Loop_Properties:
+    """Dataclass structure for maintaining relevant physical properties of a loop.
+
+    This frozen dataclass contains all the physical and visual properties that characterize the loop.
+    """
+
+    prior_length: int = 1  # prior_length (int): The length of yarn pulled before forming the loop on a needle. The term "L" in knitout's stitch instruction.
+    follow_length: int = 1  # follow_length (int): The length of yarn pulled after forming the loop on a needle. The term "T" in knitout's stitch instruction.
+
+    @property
+    def loop_size(self) -> int:
+        """
+        Returns:
+            int: The total length of yarn used to form the loop.
+        """
+        return self.prior_length + self.follow_length
+
+    @property
+    def balanced(self) -> bool:
+        """
+        Returns:
+            bool: True if the loop-length is balanced, False otherwise.
+        """
+        return self.prior_length == self.follow_length
+
+    def __eq__(self, other: object) -> bool:
+        """Check equality with another Loop_Properties instance.
+
+        Args:
+            other (Loop_Properties): The other properties to compare with.
+
+        Returns:
+            bool: True if all properties are equal, False otherwise.
+        """
+        return isinstance(other, Loop_Properties) and self.follow_length == other.follow_length and self.prior_length == other.prior_length
+
+    def __hash__(self) -> int:
+        """
+        Returns:
+            int: Hash value based on all properties.
+        """
+        return hash((self.prior_length, self.follow_length))
 
 
 class Loop:
@@ -28,7 +74,7 @@ class Loop:
         parent_loops (list[Loop]): The list of parent loops that this loop is connected to through stitch edges.
     """
 
-    def __init__(self, yarn: Yarn[Self], loop_id: int | None = None, **_kwargs: Any) -> None:
+    def __init__(self, yarn: Yarn[Self], loop_id: int | None = None, properties: Loop_Properties | None = None, **_kwargs: Any) -> None:
         """Construct a Loop object with the specified identifier and yarn.
 
         Args:
@@ -43,6 +89,9 @@ class Loop:
             raise ValueError(f"Loop identifier must be non-negative but got {loop_id}")
         self._loop_id: int = loop_id
         self.parent_loops: list[Self] = []
+        if properties is None:
+            properties = Loop_Properties()
+        self.properties: Loop_Properties = properties
 
     @property
     def loop_id(self) -> int:
@@ -272,7 +321,7 @@ class Loop:
         Returns:
             bool: True if both loops have the same class and loop_id, False otherwise.
         """
-        return isinstance(other, type(self)) and self.loop_id == other.loop_id
+        return isinstance(other, type(self)) and self.loop_id == other.loop_id and self.properties == other.properties
 
     def __lt__(self, other: Loop | int) -> bool:
         """Compare loop_id with another loop or integer for ordering.

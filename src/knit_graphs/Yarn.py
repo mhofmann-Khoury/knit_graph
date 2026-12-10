@@ -14,7 +14,6 @@ from knit_graphs.directed_loop_graph import Directed_Loop_Graph, Float_Edge
 from knit_graphs.knit_graph_errors.knit_graph_error import Use_Cut_Yarn_ValueError
 from knit_graphs.Loop import Loop
 
-#
 if TYPE_CHECKING:
     from knit_graphs.Knit_Graph import Knit_Graph
 
@@ -346,8 +345,7 @@ class Yarn[LoopT: Loop](Directed_Loop_Graph[LoopT, Float_Edge[LoopT]]):
             Loop: The loop that was added to the end of the yarn.
         """
         self.insert_loop(loop, self._last_loop)
-        if self.knit_graph is not None:
-            self.knit_graph.add_loop(loop)
+        self.knit_graph.add_loop(loop)
         return loop
 
     def insert_loop(self, loop: LoopT, prior_loop: LoopT | None = None) -> None:
