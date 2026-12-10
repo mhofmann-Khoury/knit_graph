@@ -1,5 +1,7 @@
 # knit_graphs
 
+A graph representation of knitted structures where each loop is a node and edges represent yarn and stitch relationships.
+
 [![PyPI - Version](https://img.shields.io/pypi/v/knit-graphs.svg)](https://pypi.org/project/knit-graphs)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/knit-graphs.svg)](https://pypi.org/project/knit-graphs)
 
@@ -11,17 +13,6 @@ Knit graphs provide a powerful tool for representing knitted structures for digi
 
 Additional details about this knit-graph construction are available in the ACM publication:
 ["KnitPicking Texture: Programming and Modifying Complex Knitted Textures for Machine and Hand Knitting"](https://doi.org/10.1145/3332165.3347886)
-
-## Table of Contents
-- [Description](#description)
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Knit Graph Generators](#knit-graph-generators)
-  - [Visualizing Knit Graphs](#visualizing-knit-graphs)
-- [Credits](#credits)
-- [License](#license)
-
-
 
 ## Installation
 
@@ -63,12 +54,21 @@ visualize_stitches(swatch)
 The visualizer shows knit stitches (loops pulled from the back of the fabric to the front) as blue edges and purl stitches (loops pulled from the front to back) (aka back-knits) as red edges. Loop nodes are circles labeled with their time-ordered index and colored to match their yarn (defaults to dark green). The yarn edges (aka floats) connecting them are made of thin edges the same color as the loop nodes.
 
 Additional examples of using the visualizer are available in the [Stitch Visualizer Tests Module](https://github.com/mhofmann-Khoury/knit_graph/blob/main/tests/test_Stitch_Visualizer.py)
+## Where to Start in the API
+
+- `knit_graphs.Knit_Graph`: the main data structure, a graph of loops connected by yarn and stitch edges.
+- `knit_graphs.Loop` and `knit_graphs.Yarn`: the nodes of the graph and the yarns that connect them.
+- `knit_graphs.Course`: rows of loops in the knit graph.
+- `knit_graphs.artin_wale_braids`: wales and the Artin braid representation of wale crossings.
+- `knit_graphs.basic_knit_graph_generators`: ready-made swatches and tubes that double as examples for building graphs.
+- `knit_graphs.Knit_Graph_Visualizer`: simple visualization for debugging knit graphs.
+
 
 ## Credits
-The design of this data scructure was completed by the authors of
+The design of this data structure was completed by the authors of
 ["KnitPicking Texture: Programming and Modifying Complex Knitted Textures for Machine and Hand Knitting"](https://doi.org/10.1145/3332165.3347886).
 
-The inclusion of the Artin-Braide wale crossing construction was inspired by ["An Artin Braid Group Representation of Knitting Machine State with Applications to Validation and Optimization of Fabrication Plans"](https://doi.org/10.1109/ICRA48506.2021.9562113) by Jenny Lin and James McCann.
+The inclusion of the Artin-Braid wale crossing construction was inspired by ["An Artin Braid Group Representation of Knitting Machine State with Applications to Validation and Optimization of Fabrication Plans"](https://doi.org/10.1109/ICRA48506.2021.9562113) by Jenny Lin and James McCann.
 
 ## License
 
