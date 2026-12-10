@@ -13,13 +13,13 @@ from knit_graphs.basic_knit_graph_generators import co_loops, jersey_swatch, jer
 from knit_graphs.Knit_Graph_Visualizer import Knit_Graph_Visualizer, visualize_knit_graph
 
 
-class Test_Knit_Graph_Visualizer(TestCase):
+class TestKnitGraphVisualizer(TestCase):
     """Test suite for knit graph SVG visualization.
 
     Set KEEP_SVG=1 to write SVG files to a persistent ``test_svg_output/``
     directory for visual inspection instead of a temporary directory::
 
-        KEEP_SVG=1 python -m pytest tests/test_Knit_Graph_Visualizer.py
+        KEEP_SVG=1 python -m pytest tests/test_knit_graph_visualizer.py
     """
 
     # Toggle: when True, SVGs are written to a persistent directory.

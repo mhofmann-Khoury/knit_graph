@@ -33,7 +33,7 @@ width = 10
 height = 10
 kp_rib_swatch = kp_rib_swatch(width, height)
 ```
-Additional examples of knitgraph generator usage can be found in the [Knit_Graph test module](https://github.com/mhofmann-Khoury/knit_graph/blob/main/tests/test_Knit_Graph.py).
+Additional examples of knitgraph generator usage can be found in the [Knit_Graph test module](https://github.com/mhofmann-Khoury/knit_graph/blob/main/tests/test_knit_graph.py).
 
 Knitgraphs can be created without generators. We encourage users to review the generators as simple examples on creating a knit graph programmatically.
 

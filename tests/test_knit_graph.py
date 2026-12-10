@@ -4,7 +4,7 @@ from knit_graphs.basic_knit_graph_generators import jersey_swatch, jersey_tube, 
 from knit_graphs.Pull_Direction import Pull_Direction
 
 
-class TestKnit_Graph(TestCase):
+class TestKnitGraph(TestCase):
 
     def test_knit_graph_get_and_in(self):
         knit_graph = jersey_swatch(4, 4)

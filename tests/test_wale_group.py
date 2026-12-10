@@ -3,7 +3,7 @@ from unittest import TestCase
 from knit_graphs.basic_knit_graph_generators import co_loops, jersey_tube, lace_mesh
 
 
-class TestWale_Group(TestCase):
+class TestWaleGroup(TestCase):
     def test_single_loop_wale_in_groups(self):
         builder, knit_graph, yarn = co_loops(4)
         wale_groups = knit_graph.get_wale_groups()
