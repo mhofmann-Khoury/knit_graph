@@ -7,7 +7,7 @@ Loops are the fundamental building blocks of knitted structures and maintain rel
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Self, cast
 
 from knit_graphs.Pull_Direction import Pull_Direction
@@ -25,8 +25,12 @@ class Loop_Properties:
     This frozen dataclass contains all the physical and visual properties that characterize the loop.
     """
 
-    prior_length: int = 1  # prior_length (int): The length of yarn pulled before forming the loop on a needle. The term "L" in knitout's stitch instruction.
-    follow_length: int = 1  # follow_length (int): The length of yarn pulled after forming the loop on a needle. The term "T" in knitout's stitch instruction.
+    prior_length: int = 1  # prior_length (int): The length of yarn pulled before forming the loop on a needle (i.e., "L" in knitout's stitch instruction).
+    follow_length: int = field(default=-1)  # follow_length (int): The length of yarn pulled after forming the loop (i.e., "T" in knitout's stitch instruction). Defaults to the prior_length.
+
+    def __post_init__(self) -> None:
+        if self.follow_length < 0:
+            object.__setattr__(self, "follow_length", self.prior_length)
 
     @property
     def loop_size(self) -> int:
